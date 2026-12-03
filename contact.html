@@ -43,37 +43,34 @@
 		return true ;
 }
 
-	function checkBrowser(){
-	if ((navigator.userAgent.indexOf( "Opera" ) ||
-	navigator.userAgent.indexOf( 'OPR' )) != -1 )
-	{
-	alert( 'Opera' );
-	//or write to the page element demo, therefore preventing a popup
-	document.getElementById( "demo" ).innerHTML = "Opera" ;
+	function checkBrowser() {
+	const ua = navigator.userAgent;
+	const brands = navigator.userAgentData && navigator.userAgentData.brands;
+	const isEdgeBrand = brands && brands.some(function (item) {
+		return item.brand === "Microsoft Edge";
+	});
+
+	let browser = "Unknown";
+
+	if (isEdgeBrand || /Edg(?:A|iOS)?\/|Edge\//.test(ua)) {
+		browser = "Edge";
+	} else if (/\bOPR\//.test(ua) || /\bOpera\b/.test(ua)) {
+		browser = "Opera";
+	} else if (/\bFirefox\/|\bFxiOS\//.test(ua)) {
+		browser = "Firefox";
+	} else if (/\bChrome\/|\bCriOS\//.test(ua)) {
+		browser = "Chrome";
+	} else if (/\bSafari\//.test(ua)) {
+		browser = "Safari";
 	}
-	else if (navigator.userAgent.indexOf("Chrome") != -1 )
-	{
-	alert( 'Chrome' );
-	document.getElementById( "demo" ).innerHTML="Chrome" ;
+
+	const demo = document.getElementById("demo");
+	if (demo) {
+		demo.textContent = browser;
 	}
-	else if (navigator.userAgent.indexOf( "Safari" ) != -1)
-	{
-	alert( 'Safari' );
-	}
-	else if (navigator.userAgent.indexOf( "Firefox" ) != -1 )
-	{
-	alert( 'Firefox' );
-	document.getElementById( "demo" ).innerHTML = "Firefox" ;
-	}
-	else if ((navigator.userAgent.indexOf( "MSIE" ) != -1 ) ||
-	(!! document.documentMode == true )) //IF IE > 10
-	{
-	alert( 'IE' );
-	}
-	else
-	{
-	alert( 'unknown' );
-	}
+
+	window.alert(browser);
+	return browser;
 }
 </script>
 </head>
